@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>LogisticaDoEvandro - Docker</title>
+  <style>
+    :root {
+      --bg: #f7f4ee;
+      --paper: #fffdf8;
+      --ink: #1f2937;
+      --muted: #6b7280;
+      --accent: #0f766e;
+      --line: #e7dcc9;
+      --code-bg: #111827;
+      --code-ink: #f9fafb;
+      --chip: #ecfdf5;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, sans-serif;
+      background: radial-gradient(circle at top, #fef3c7 0, var(--bg) 42%);
+      color: var(--ink);
+    }
+    .page {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 48px;
+    }
+    .hero {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      padding: 32px;
+      box-shadow: 0 24px 60px rgba(15, 23, 42, 0.08);
+    }
+    h1 {
+      font-size: 44px;
+      margin: 0 0 10px;
+    }
+    p {
+      font-size: 18px;
+      line-height: 1.55;
+      margin: 0;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin-top: 22px;
+    }
+    .card {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 22px;
+    }
+    .step {
+      display: inline-block;
+      font-size: 13px;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: var(--chip);
+      border-radius: 999px;
+      padding: 6px 10px;
+      margin-bottom: 12px;
+      font-weight: 700;
+    }
+    h2 {
+      margin: 0 0 12px;
+      font-size: 24px;
+    }
+    pre {
+      margin: 0;
+      white-space: pre-wrap;
+      background: var(--code-bg);
+      color: var(--code-ink);
+      padding: 18px;
+      border-radius: 18px;
+      font-size: 16px;
+      line-height: 1.5;
+      overflow: hidden;
+    }
+    ul {
+      margin: 0;
+      padding-left: 20px;
+      color: var(--muted);
+      font-size: 17px;
+      line-height: 1.6;
+    }
+    .footer {
+      margin-top: 22px;
+      padding: 18px 22px;
+      border-radius: 18px;
+      background: #fff7ed;
+      border: 1px solid #fed7aa;
+      color: #9a3412;
+      font-size: 16px;
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <section class="hero">
+      <h1>Como subir com Docker</h1>
+      <p>Fluxo rapido para um iniciante: subir tudo, conferir os containers, abrir o Swagger e desligar o ambiente quando terminar.</p>
+      <div class="grid">
+        <article class="card">
+          <div class="step">Passo 1</div>
+          <h2>Subir a API e o PostgreSQL</h2>
+          <pre>docker compose up --build</pre>
+        </article>
+        <article class="card">
+          <div class="step">Passo 2</div>
+          <h2>Conferir se tudo esta no ar</h2>
+          <pre>docker compose ps</pre>
+        </article>
+        <article class="card">
+          <div class="step">Passo 3</div>
+          <h2>Abrir o Swagger</h2>
+          <pre>http://localhost:8080/swagger-ui/index.html</pre>
+        </article>
+        <article class="card">
+          <div class="step">Passo 4</div>
+          <h2>Parar os containers</h2>
+          <pre>docker compose down</pre>
+        </article>
+      </div>
+      <div class="footer">
+        Se a porta 8080 ou 5432 estiver ocupada na sua maquina, voce pode criar um arquivo .env e trocar APP_PORT e DB_PORT antes de subir.
+      </div>
+    </section>
+  </main>
+</body>
+</html>
